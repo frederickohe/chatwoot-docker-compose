@@ -60,6 +60,10 @@ if [ ! -f .chatwoot_db_initialized ]; then
   touch .chatwoot_db_initialized
 fi
 
+if [ -f scripts/configure_meta_channels.sh ]; then
+  bash scripts/configure_meta_channels.sh || echo "[deploy] configure_meta_channels.sh failed (non-fatal)"
+fi
+
 docker image prune -f
 
 compose ps

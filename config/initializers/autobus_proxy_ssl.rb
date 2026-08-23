@@ -26,10 +26,10 @@ end
 
 if frontend_host.present?
   Rails.application.config.hosts << frontend_host
-  if Rails.application.config.action_controller.respond_to?(:allowed_redirect_hosts)
-    hosts = Rails.application.config.action_controller.allowed_redirect_hosts || []
-    Rails.application.config.action_controller.allowed_redirect_hosts = hosts | [frontend_host]
-  end
+  # Do not set action_controller.allowed_redirect_hosts here.
+  # Chatwoot is on Rails 7.1, which rejects that key at boot:
+  #   Invalid option key: allowed_redirect_hosts=
+  # Unsafe HTTPS redirects are handled by AutobusFrontendRedirect below.
 end
 
 module AutobusFrontendRedirect
